@@ -1,0 +1,72 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 刻意不 Import ../../WindowsPortable.props：win-x64 / SelfContained / PublishSingleFile
+       只属于桌面便携版，移动端沿用 MAUI 默认发布管线。 -->
+  <PropertyGroup>
+    <TargetFrameworks>net10.0-android;net10.0-ios</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>ApexShell.Mobile</RootNamespace>
+    <!-- 必须与 src/Core/SshWorkbench.Core.csproj 的 InternalsVisibleTo 逐字一致 -->
+    <AssemblyName>ApexShell.Mobile</AssemblyName>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+    <!-- 首次 restore 生成 src/Mobile/packages.lock.json（新文件，需提交）；
+         之后 CI/构建改用 locked mode。它只锁移动工程，不影响 src/Core/packages.lock.json。 -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+
+    <!-- 应用标识与版本：版本与桌面 0.8.0 对齐，避免同一个产品出现两个号 -->
+    <ApplicationTitle>ApexShell</ApplicationTitle>
+    <ApplicationId>com.apexshell.mobile</ApplicationId>
+    <ApplicationDisplayVersion>0.8.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+
+    <!-- xterm.js 6.0.0 使用可选链/空值合并（Chromium 80+）。Android WebView 可随应用商店独立更新，
+         因此 minSdk 24（Android 7）即可；更低版本无法保证 ES2020 语法。 -->
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- App 图标与启动图（纯矢量，T3 可替换为正式品牌资源） -->
+    <MauiIcon Include="Resources/AppIcon/appicon.svg" ForegroundFile="Resources/AppIcon/appiconfg.svg" Color="#0E1011" />
+    <MauiSplashScreen Include="Resources/Splash/splash.svg" Color="#0E1011" BaseSize="128,128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ① 项目内原始资产（含移动专用 index.html 与 HybridWebView.js）。
+         LogicalName 去掉 Resources/Raw 前缀，使 HybridRoot="wwwroot"（默认值）能定位到文件。 -->
+    <MauiAsset Include="Resources/Raw/**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <!-- ② 跨宿主共享的终端资产：与桌面 EmbeddedResource 指向同一份源文件，只读引用。
+         必须用 LogicalName 决定移动端 URL 路径；Link 不产生 HybridRoot 下的相对路径。 -->
+    <MauiAsset Include="../../src/App/Terminal/terminal.js"           LogicalName="wwwroot/terminal.js" />
+    <MauiAsset Include="../../src/App/Terminal/terminal.css"          LogicalName="wwwroot/terminal.css" />
+    <MauiAsset Include="../../src/App/Terminal/DejaVuSansMono.ttf"    LogicalName="wwwroot/DejaVuSansMono.ttf" />
+
+    <!-- ③ xterm.js 运行时（来自 npm ci 的 node_modules，与 package-lock.json 锁定版本一致） -->
+    <MauiAsset Include="../../node_modules/@xterm/xterm/lib/xterm.js"            LogicalName="wwwroot/vendor/xterm.js" />
+    <MauiAsset Include="../../node_modules/@xterm/xterm/css/xterm.css"           LogicalName="wwwroot/vendor/xterm.css" />
+    <MauiAsset Include="../../node_modules/@xterm/addon-fit/lib/addon-fit.js"    LogicalName="wwwroot/vendor/addon-fit.js" />
+
+    <!-- ④ 复用桌面 32 个译文词表（键为中文原文，与 Ui.LoadCatalog 同构）。
+         只读引用，不改桌面文件；LogicalName 与桌面保持一致，便于同一套 LoadCatalog 逻辑。 -->
+    <EmbeddedResource Include="../../src/App/Locales/*.json" LogicalName="Locales/%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Resources/Locales.Mobile/*.json" LogicalName="Locales/Mobile%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 唯一的项目引用。Core 的 net10.0 可被 net10.0-android/ios 消费。 -->
+    <ProjectReference Include="../Core/SshWorkbench.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- MAUI 框架包（workload 提供 $(MauiVersion)）。除此之外不引入任何包：
+         不加 Blazor/Razor、不加 AvalonEdit、不加 Microsoft.Web.WebView2、不加 vendor/Xray、
+         不加 Logging.Debug、不加分析/埋点/崩溃上报包。 -->
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+  </ItemGroup>
+
+</Project>

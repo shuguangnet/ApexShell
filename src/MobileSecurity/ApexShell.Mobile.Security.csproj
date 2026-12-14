@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- 与 Core 一致：Release 用 embedded 调试符号，避免移动端发布产生 .pdb -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">embedded</DebugType>
+    <!-- 首次 restore 生成并提交；之后 CI 走 locked mode -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- 该工程是库，不是程序；禁止被 NuGet 打包发布 -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 唯一项目引用。不引用 src/Mobile、不引用 MAUI、不引入任何 PackageReference。 -->
+    <ProjectReference Include="../Core/SshWorkbench.Core.csproj" />
+  </ItemGroup>
+
+</Project>

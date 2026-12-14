@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  文件面板（不是整页）：由 T6 的 TerminalPage 在「终端 / 文件」单屏切换或分栏里宿主。
+  布局决策不在 XAML 里写死：可见性/高度由 SftpPaneLayoutPolicy（纯托管、可单测）决定，
+  页面只负责把结果绑上去（见 SftpFilesView.xaml.cs 的 ApplyLayout）。
+
+  操作入口全部在这一层（确认框/选择器都属于 UI）：
+    上行位置栏：上级 ↑ / 路径 Entry（回车导航）/ 刷新 ⟳ / 显示与排序 ⋮
+    工具条    ：上传 ⇧ / 新建目录 ＋ / 计数值
+    列表      ：点目录进入；点文件打开文本编辑器（4 MiB 以内）
+    队列条    ：状态文本 + 每条任务的节流进度
+  重命名 / 删除 / 权限由宿主页面的长按菜单调用 SftpFilesView.RenameAsync / DeleteAsync / SetModeAsync
+  （这两个方法需要"当前选中项"，放在页面层比塞进 XAML 的 DataTemplate 更简单）。
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexShell.Mobile.Features.Files.SftpFilesView"
+             x:Name="Root">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" RowSpacing="4">
+
+        <!-- 位置栏 -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="6" Padding="8,4">
+            <Button Grid.Column="0" Text="↑" WidthRequest="44" Clicked="OnUpClicked" />
+            <Entry x:Name="LocationEntry" Grid.Column="1" Text="{Binding Location}"
+                   Completed="OnLocationCompleted" />
+            <Button Grid.Column="2" Text="⟳" WidthRequest="44" Clicked="OnRefreshClicked" />
+            <Button Grid.Column="3" Text="⋮" WidthRequest="44" Clicked="OnFiltersClicked" />
+        </Grid>
+
+        <!-- 筛选 + 隐藏文件 -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="6" Padding="8,0">
+            <SearchBar x:Name="FilterBar" Grid.Column="0" Text="{Binding Filter}" Placeholder="筛选名称" />
+            <HorizontalStackLayout Grid.Column="1" Spacing="4">
+                <Label Text="显示隐藏" VerticalOptions="Center" FontSize="12" />
+                <Switch IsToggled="{Binding ShowHidden}" Scale="0.8" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <!-- 工具条（上传 / 新建目录 / 计数） -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="6" Padding="8,0">
+            <Button Grid.Column="0" Text="上传 ⇧" FontSize="12" Clicked="OnUploadClicked" />
+            <Button Grid.Column="1" Text="新建目录 ＋" FontSize="12" Clicked="OnCreateFolderClicked" />
+            <Label Grid.Column="3" Text="{Binding CountText}" FontSize="12" VerticalOptions="Center" />
+        </Grid>
+
+        <!-- 状态行 -->
+        <Label Grid.Row="3" Text="{Binding StatusText}" FontSize="11" TextColor="Gray"
+               Padding="10,0" LineBreakMode="TailTruncation" />
+
+        <!-- 列表 -->
+        <CollectionView x:Name="FileList" Grid.Row="4" ItemsSource="{Binding Entries}" SelectionMode="Single"
+                        SelectionChanged="OnSelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,96" Padding="10,8">
+                        <VerticalStackLayout Grid.Column="0">
+                            <Label Text="{Binding Name}" FontSize="14" />
+                            <Label Text="{Binding SizeText}" FontSize="11" TextColor="Gray" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="{Binding ModifiedText}" FontSize="11"
+                               HorizontalTextAlignment="End" TextColor="Gray" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.EmptyView>
+                <Label Text="目录为空" HorizontalTextAlignment="Center" Margin="0,24" TextColor="Gray" />
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <!-- 传输队列（节流后的进度条；只显示用户可见名，不显示暂存路径） -->
+        <VerticalStackLayout Grid.Row="5" Padding="8,2" Spacing="2">
+            <CollectionView x:Name="TransferList" ItemsSource="{Binding Transfers}" HeightRequest="72"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                            <Label Grid.Column="0" Text="{Binding DisplayName}" FontSize="11" LineBreakMode="MiddleTruncation" />
+                            <Label Grid.Column="1" Text="{Binding StateText}" FontSize="11" TextColor="Gray" />
+                            <ProgressBar Grid.Column="2" WidthRequest="72" Progress="{Binding ProgressFraction}" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </Grid>
+</ContentView>

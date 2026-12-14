@@ -1,0 +1,15 @@
+<!-- tests/MobileInteraction/MobileInteractionCheck.csproj（新增） -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 只引用纯托管层：不引用 src/Mobile（MAUI TFM）、不引用 src/App（WPF） -->
+    <ProjectReference Include="../../src/MobileSecurity/ApexShell.Mobile.Security.csproj" />
+  </ItemGroup>
+</Project>

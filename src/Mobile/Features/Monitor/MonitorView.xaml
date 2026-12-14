@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexShell.Mobile.Features.Monitor.MonitorView"
+             BackgroundColor="#0E1011">
+  <Grid x:Name="BodyGrid" RowDefinitions="Auto,*" ColumnDefinitions="*" RowSpacing="0" ColumnSpacing="0">
+
+    <!-- ══ 概要 + 趋势（单屏时在上方，分栏时在左栏） ══ -->
+    <ScrollView x:Name="SummaryPane" Grid.Row="0" Grid.Column="0" MaximumHeightRequest="360">
+      <VerticalStackLayout Padding="12" Spacing="10">
+
+        <Border x:Name="BlockedBanner" IsVisible="False" Padding="10,8"
+                BackgroundColor="#3A2A12" Stroke="#7A5A20" StrokeThickness="1"
+                StrokeShape="RoundRectangle 8">
+          <Label x:Name="BlockedLabel" FontSize="12" TextColor="#FFD79A" LineBreakMode="WordWrap"/>
+        </Border>
+
+        <!-- CPU / 内存 / Swap / 根盘 -->
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+          <Border Grid.Row="0" Grid.Column="0" Padding="10,8" BackgroundColor="#151A1F"
+                  Stroke="#1F262E" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="2">
+              <Label Text="CPU 使用率" FontSize="11" TextColor="#8FA3B8"/>
+              <Label x:Name="CpuValue" Text="—" FontSize="20" FontAttributes="Bold" TextColor="#4FB3FF"/>
+              <Label x:Name="CpuHintLabel" Text="采样中…" FontSize="10" TextColor="#7C8B99"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border Grid.Row="0" Grid.Column="1" Padding="10,8" BackgroundColor="#151A1F"
+                  Stroke="#1F262E" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="2">
+              <Label Text="内存" FontSize="11" TextColor="#8FA3B8"/>
+              <Label x:Name="MemoryValue" Text="—" FontSize="20" FontAttributes="Bold" TextColor="#59D9A5"/>
+              <Label x:Name="MemoryHintLabel" Text="采样中…" FontSize="10" TextColor="#7C8B99"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="0" Padding="10,8" BackgroundColor="#151A1F"
+                  Stroke="#1F262E" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="2">
+              <Label Text="Swap" FontSize="11" TextColor="#8FA3B8"/>
+              <Label x:Name="SwapValue" Text="—" FontSize="20" FontAttributes="Bold" TextColor="#C792EA"/>
+              <Label x:Name="SwapHintLabel" Text="采样中…" FontSize="10" TextColor="#7C8B99"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border Grid.Row="1" Grid.Column="1" Padding="10,8" BackgroundColor="#151A1F"
+                  Stroke="#1F262E" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="2">
+              <Label Text="根分区  /" FontSize="11" TextColor="#8FA3B8"/>
+              <Label x:Name="DiskValue" Text="—" FontSize="20" FontAttributes="Bold" TextColor="#FFB84F"/>
+              <Label x:Name="DiskHintLabel" Text="采样中…" FontSize="10" TextColor="#7C8B99"/>
+            </VerticalStackLayout>
+          </Border>
+        </Grid>
+
+        <!-- 网络 / 负载 / 运行时间 -->
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+          <Border Grid.Column="0" Padding="10,8" BackgroundColor="#151A1F"
+                  Stroke="#1F262E" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="2">
+              <Label Text="网络  ↓ 接收  ↑ 发送" FontSize="11" TextColor="#8FA3B8"/>
+              <Label x:Name="DownValue" Text="↓ —" FontSize="15" FontAttributes="Bold" TextColor="#FFB84F"/>
+              <Label x:Name="UpValue" Text="↑ —" FontSize="15" FontAttributes="Bold" TextColor="#C792EA"/>
+              <Label x:Name="NetworkHintLabel" Text="采样中…" FontSize="10" TextColor="#7C8B99"/>
+            </VerticalStackLayout>
+          </Border>
+          <Border Grid.Column="1" Padding="10,8" BackgroundColor="#151A1F"
+                  Stroke="#1F262E" StrokeThickness="1" StrokeShape="RoundRectangle 8">
+            <VerticalStackLayout Spacing="2">
+              <Label Text="负载 / 运行时间" FontSize="11" TextColor="#8FA3B8"/>
+              <Label x:Name="LoadValue" Text="—" FontSize="13" TextColor="#D6E2EE"/>
+              <Label x:Name="UptimeValue" Text="—" FontSize="13" TextColor="#D6E2EE"/>
+              <Label x:Name="StatusLabel" Text="正在读取 Linux 资源信息…" FontSize="10" TextColor="#7C8B99"/>
+            </VerticalStackLayout>
+          </Border>
+        </Grid>
+
+        <!-- 趋势：MAUI 内置 GraphicsView + IDrawable，零第三方包 -->
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+          <Label Grid.Column="0" Text="CPU" FontSize="10" TextColor="#8FA3B8" VerticalOptions="Center"/>
+          <GraphicsView Grid.Column="1" x:Name="CpuTrend" HeightRequest="54" HorizontalOptions="Fill"/>
+        </Grid>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+          <Label Grid.Column="0" Text="内存" FontSize="10" TextColor="#8FA3B8" VerticalOptions="Center"/>
+          <GraphicsView Grid.Column="1" x:Name="MemoryTrend" HeightRequest="36" HorizontalOptions="Fill"/>
+        </Grid>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+          <Label Grid.Column="0" Text="网络" FontSize="10" TextColor="#8FA3B8" VerticalOptions="Center"/>
+          <GraphicsView Grid.Column="1" x:Name="NetworkTrend" HeightRequest="36" HorizontalOptions="Fill"/>
+        </Grid>
+
+        <!-- 挂载点（折叠） -->
+        <Button x:Name="MountsToggle" Text="挂载点（Mounts）" FontSize="12" Clicked="MountsClicked"
+                BackgroundColor="#151A1F" TextColor="#9FB3C8" HorizontalOptions="Fill"/>
+        <VerticalStackLayout x:Name="MountsHost" IsVisible="False" Spacing="2" Padding="4,0"/>
+
+        <!-- 网卡（折叠） -->
+        <Button x:Name="InterfacesToggle" Text="网卡（Interfaces）" FontSize="12" Clicked="InterfacesClicked"
+                BackgroundColor="#151A1F" TextColor="#9FB3C8" HorizontalOptions="Fill"/>
+        <VerticalStackLayout x:Name="InterfacesHost" IsVisible="False" Spacing="2" Padding="4,0"/>
+      </VerticalStackLayout>
+    </ScrollView>
+
+    <!-- ══ 进程（单屏时在下方，分栏时在右栏） ══ -->
+    <Grid x:Name="ProcessPane" Grid.Row="1" Grid.Column="0" RowDefinitions="Auto,Auto,*">
+
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" Padding="12,8,12,4">
+        <Entry Grid.Column="0" x:Name="FilterEntry" TextChanged="FilterChanged"
+               Placeholder="按进程名称或 PID 筛选" FontSize="13" ClearButtonVisibility="WhileEditing"/>
+        <Button Grid.Column="1" x:Name="RefreshButton" Text="刷新" FontSize="12" Clicked="RefreshClicked"
+                BackgroundColor="#1B232B" TextColor="#D6E2EE"/>
+        <Button Grid.Column="2" x:Name="TerminateButton" Text="结束进程…" FontSize="12" Clicked="TerminateClicked"
+                IsEnabled="False" BackgroundColor="#3A1A1A" TextColor="#FF8A8A"/>
+      </Grid>
+
+      <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,Auto,Auto,*" ColumnSpacing="8" Padding="12,0,12,6">
+        <Picker Grid.Column="0" x:Name="SortPicker" FontSize="12" SelectedIndexChanged="SortChanged"
+                Title="排序" WidthRequest="110"/>
+        <Button Grid.Column="1" x:Name="DescendingButton" Text="降序 ↓" FontSize="11" Clicked="DescendingClicked"
+                BackgroundColor="#1B232B" TextColor="#D6E2EE"/>
+        <Button Grid.Column="2" x:Name="PreviousButton" Text="上一页" FontSize="11" Clicked="PreviousClicked"
+                BackgroundColor="#1B232B" TextColor="#D6E2EE"/>
+        <Button Grid.Column="3" x:Name="NextButton" Text="下一页" FontSize="11" Clicked="NextClicked"
+                BackgroundColor="#1B232B" TextColor="#D6E2EE"/>
+        <Label Grid.Column="4" x:Name="PageLabel" Text="" FontSize="10" TextColor="#7C8B99"
+               VerticalOptions="Center" HorizontalTextAlignment="End"/>
+      </Grid>
+
+      <CollectionView Grid.Row="2" x:Name="ProcessList" SelectionMode="Single"
+                      SelectionChanged="ProcessSelected" ItemsSource="{Binding Processes}"
+                      BackgroundColor="Transparent">
+        <CollectionView.Header>
+          <Grid ColumnDefinitions="78,*,74,74,150" Padding="12,4" BackgroundColor="#11161B">
+            <Label Grid.Column="0" Text="PID" FontSize="10" TextColor="#7C8B99"/>
+            <Label Grid.Column="1" Text="进程名称" FontSize="10" TextColor="#7C8B99"/>
+            <Label Grid.Column="2" Text="CPU %" FontSize="10" TextColor="#7C8B99"/>
+            <Label Grid.Column="3" Text="内存 %" FontSize="10" TextColor="#7C8B99"/>
+            <Label Grid.Column="4" Text="启动时间（服务器）" FontSize="10" TextColor="#7C8B99"/>
+          </Grid>
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+          <DataTemplate>
+            <Grid ColumnDefinitions="78,*,74,74,150" Padding="12,6">
+              <Label Grid.Column="0" Text="{Binding Id}" FontSize="11" TextColor="#8FA3B8"/>
+              <Label Grid.Column="1" Text="{Binding Name}" FontSize="11" TextColor="#D6E2EE"
+                     LineBreakMode="TailTruncation"/>
+              <Label Grid.Column="2" Text="{Binding Cpu, StringFormat='{0:F1}'}" FontSize="11" TextColor="#4FB3FF"/>
+              <Label Grid.Column="3" Text="{Binding Memory, StringFormat='{0:F1}'}" FontSize="11" TextColor="#59D9A5"/>
+              <Label Grid.Column="4" Text="{Binding StartTime}" FontSize="10" TextColor="#7C8B99"
+                     LineBreakMode="TailTruncation"/>
+            </Grid>
+          </DataTemplate>
+        </CollectionView.ItemTemplate>
+      </CollectionView>
+    </Grid>
+  </Grid>
+</ContentView>

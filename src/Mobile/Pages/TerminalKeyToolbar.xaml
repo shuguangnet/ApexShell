@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexShell.Mobile.Pages.TerminalKeyToolbar"
+             BackgroundColor="#0A0B0C"
+             Padding="8,4">
+  <Grid RowDefinitions="Auto,Auto">
+    <ScrollView Grid.Row="0" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+      <HorizontalStackLayout x:Name="Keys" Spacing="0" />
+    </ScrollView>
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+      <ScrollView Grid.Column="0" Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+        <HorizontalStackLayout x:Name="ExtraKeys" Spacing="0" />
+      </ScrollView>
+      <Label x:Name="FontBadge" Grid.Column="1" Text="14.0" FontSize="11"
+             TextColor="#677891" VerticalTextAlignment="Center" Margin="8,0,0,0" />
+    </Grid>
+  </Grid>
+</ContentView>

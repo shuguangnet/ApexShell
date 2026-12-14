@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:pages="clr-namespace:ApexShell.Mobile.Pages"
+             x:Class="ApexShell.Mobile.MainPage"
+             BackgroundColor="#0E1011"
+             Title="ApexShell">
+
+    <Grid RowDefinitions="Auto,*">
+        <Label x:Name="StatusLabel"
+               Grid.Row="0"
+               Padding="12,8"
+               FontSize="12"
+               TextColor="#A3B0C6"
+               LineBreakMode="TailTruncation"
+               Text="ApexShell Mobile" />
+
+        <pages:TerminalPage x:Name="Terminal" Grid.Row="1" />
+    </Grid>
+</ContentPage>

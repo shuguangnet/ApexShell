@@ -1,5 +1,13 @@
 "use strict";
 
+// Desktop WebView2 already provides chrome.webview and never loads HybridWebView.js; the mobile page provides window.HybridWebView.
+const hybrid = window.HybridWebView;
+const parseHybrid = text => { try { return JSON.parse(text); } catch { return text; } };
+if (hybrid) try { (window.chrome ??= {}).webview = {
+    postMessage: message => hybrid.SendRawMessage(JSON.stringify(message)),
+    addEventListener: (type, listener) => window.addEventListener("HybridWebViewMessageReceived",
+        event => listener({ data: parseHybrid(event.detail.message) }))
+}; } catch { /* M5: host refuses to expose chrome.webview; switch to the receiver-replacement variant. */ }
 const surface = document.getElementById("terminal");
 const terminal = new Terminal({
     cursorBlink: true,

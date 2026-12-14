@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>LSRequiresIPhoneOS</key>
+  <true/>
+
+  <key>UIDeviceFamily</key>
+  <array>
+    <integer>1</integer>
+    <integer>2</integer>
+  </array>
+
+  <key>UIRequiredDeviceCapabilities</key>
+  <array>
+    <string>arm64</string>
+  </array>
+
+  <!-- 终端横屏可用；不锁定方向。 -->
+  <key>UISupportedInterfaceOrientations</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+  <key>UISupportedInterfaceOrientations~ipad</key>
+  <array>
+    <string>UIInterfaceOrientationPortrait</string>
+    <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    <string>UIInterfaceOrientationLandscapeLeft</string>
+    <string>UIInterfaceOrientationLandscapeRight</string>
+  </array>
+
+  <!-- 连接局域网内的 SSH 主机（iOS 14+ 本地网络权限）。只说明用途，不做投递扫描。 -->
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>ApexShell 需要访问局域网内的 SSH/SFTP 主机。</string>
+
+  <key>XSAppIconAssets</key>
+  <string>Assets.xcassets/appicon.appiconset</string>
+
+  <!-- 刻意不声明：
+       · NSAppTransportSecurity / NSAllowsArbitraryLoads —— 没有任何 HTTP 明文访问
+       · NSCameraUsageDescription / NSPhotoLibraryUsageDescription —— T2 不做扫码与相册
+       · NSFaceIDUsageDescription —— T2 不做生物识别解锁（T5 若启用再按需追加）
+       · UIBackgroundModes —— T2 骨架不做后台保活（T6 追加 fetch/processing）
+       · UIApplicationSceneManifest —— .NET 10 模板（release/10.0.1xx）的 Info.plist 不含此项，
+         AppDelegate 也没有 SceneDelegate；T2 与官方模板保持一致，避免启动期找不到 SceneDelegate。 -->
+</dict>
+</plist>

@@ -1,0 +1,17 @@
+<!-- tests/MobileMonitor/MobileMonitorCheck.csproj（新增，纯新增目录，不改任何现有 csproj） -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 唯一项目引用；src/Mobile（MAUI）不参与本工程编译，因此本机不需要 MAUI workload。 -->
+    <ProjectReference Include="../../src/MobileSecurity/ApexShell.Mobile.Security.csproj" />
+  </ItemGroup>
+</Project>

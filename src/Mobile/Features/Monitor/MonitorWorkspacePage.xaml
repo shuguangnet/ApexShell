@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mon="clr-namespace:ApexShell.Mobile.Features.Monitor"
+             x:Class="ApexShell.Mobile.Features.Monitor.MonitorWorkspacePage"
+             Title="系统监控" BackgroundColor="#0E1011">
+  <Grid RowDefinitions="Auto,*" RowSpacing="0">
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="8" Padding="10,8">
+      <Button Grid.Column="0" x:Name="BackButton" Text="返回" FontSize="12" Clicked="BackClicked"
+              BackgroundColor="#1B232B" TextColor="#D6E2EE"/>
+      <mon:MonitorSectionBar Grid.Column="1" x:Name="Sections"/>
+    </Grid>
+    <mon:MonitorView Grid.Row="1" x:Name="MonitorPanel"/>
+  </Grid>
+</ContentPage>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ApexShell.Mobile.Pages"
+             x:Class="ApexShell.Mobile.Pages.TerminalPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#0E1011">
+  <Grid x:Name="Root" RowDefinitions="Auto,*,Auto">
+    <!-- 标签栏 -->
+    <local:TerminalTabBar x:Name="Tabs" Grid.Row="0" />
+
+    <!-- 终端容器：视图池在这里换 Content（T5 §3.7 的父子容器） -->
+    <Grid x:Name="TerminalHost" Grid.Row="1" BackgroundColor="#0E1011"/>
+
+    <!-- 快捷键栏 -->
+    <local:TerminalKeyToolbar x:Name="Toolbar" Grid.Row="2" />
+
+    <!-- 状态条：连接中/已连接/恢复中/断开/失败 + 输入被拒提示 -->
+    <Border x:Name="StatusBar" Grid.Row="0" Grid.RowSpan="3" VerticalOptions="Start"
+            Margin="12,52,12,0" Padding="10,6" IsVisible="False"
+            BackgroundColor="#253348F2" StrokeThickness="0" StrokeShape="RoundRectangle 6">
+      <Label x:Name="StatusText" TextColor="#F2F7FF" FontSize="12" LineBreakMode="TailTruncation"/>
+    </Border>
+  </Grid>
+</ContentPage>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexShell.Mobile.App">
+    <!-- 不使用 Shell：终端是单页宿主，多标签由页面内的视图切换承担（T1 §2.4.3）。
+         不合并桌面 Styles：骨架只有 Label + HybridWebView，避免把 WPF 视觉体系带进来。 -->
+    <Application.Resources>
+        <ResourceDictionary />
+    </Application.Resources>
+</Application>

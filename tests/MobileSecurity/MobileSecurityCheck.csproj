@@ -1,0 +1,15 @@
+<!-- tests/MobileSecurity/MobileSecurityCheck.csproj（新增） -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <IsPackable>false</IsPackable>
+    <!-- 与 tests/Smoke 不同：刻意不设 RuntimeIdentifier，保证 macOS/Linux/Windows 都能直接跑 -->
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/MobileSecurity/ApexShell.Mobile.Security.csproj" />
+  </ItemGroup>
+</Project>

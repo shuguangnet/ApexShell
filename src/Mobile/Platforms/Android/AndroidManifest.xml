@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <application android:allowBackup="false"
+               android:icon="@mipmap/appicon"
+               android:roundIcon="@mipmap/appicon_round"
+               android:supportsRtl="true"
+               android:label="ApexShell" />
+
+  <!-- SSH/SFTP 是原始 TCP，唯一必需的权限。 -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- 弱网/蜂窝判断（LinuxMonitor 采样与重连策略需要区分网络类型）。 -->
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+  <!-- T10：Android 前台数据同步保活（仅在确有传输时启动；API 26+ 生效，低版本自动降级）。
+       FOREGROUND_SERVICE_DATA_SYNC 是 Android 14（API 34）对 dataSync 类型的强制声明；
+       POST_NOTIFICATIONS 是 Android 13（API 33）的运行时权限：缺失时不显示通知，但服务与传输照常。 -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+  <!-- 明确不声明、也不使用：
+       · READ/WRITE_EXTERNAL_STORAGE（文件选择走 SAF/ACTION_OPEN_DOCUMENT，无需存储权限）
+       · MANAGE_EXTERNAL_STORAGE（禁止：上架会被拒）
+       · QUERY_ALL_PACKAGES（禁止）
+       T10 的服务声明走 [Service] 属性（ApexTransferService.cs），不在此处重复。 -->
+</manifest>

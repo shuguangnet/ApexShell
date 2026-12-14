@@ -1,0 +1,7 @@
+{
+  "该连接使用 VLESS 节点，移动端暂不支持连接。": "This connection uses a VLESS node, which the mobile app cannot open yet.",
+  "请在桌面版使用此连接，或在桌面版把网络路径改为直连后再同步。": "Open it on desktop, or switch its route to direct there and sync again.",
+  "此连接的桌面专属设置已原样保留，移动端不会修改它。": "Desktop-only settings for this connection are preserved as-is.",
+  "此连接使用桌面本机的私钥文件，请在移动端重新选择一把已导入的私钥。": "This connection uses a private-key file from the desktop; pick an imported key on mobile instead.",
+  "剩余 {0} 天": "{0} days left"
+}

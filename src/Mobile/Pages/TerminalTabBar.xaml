@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexShell.Mobile.Pages.TerminalTabBar"
+             BackgroundColor="#111418">
+  <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+    <HorizontalStackLayout x:Name="Items" Spacing="0" Padding="8,6" />
+  </ScrollView>
+</ContentView>

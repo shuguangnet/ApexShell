@@ -9,6 +9,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="ApexShell" />
     <InternalsVisibleTo Include="UiCheck" />
+    <InternalsVisibleTo Include="ApexShell.Mobile" />
     <PackageReference Include="SSH.NET" Version="2026.0.1" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,7 @@
+/* src/Mobile/Resources/Raw/wwwroot/terminal-mobile.css（新增，6 行）
+   只覆盖移动端不合用的桌面尺寸假设；不触碰 xterm 的 .xterm-* 规则。 */
+html, body { padding: 0; }
+body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    height: 100dvh;   /* 键盘弹出时随可视视口收缩；不支持的 WebView 回退到 terminal.css 的 100% */
+}

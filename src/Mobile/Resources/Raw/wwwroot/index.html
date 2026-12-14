@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <!-- T2：viewport-fit=cover（安全区）；T5：interactive-widget=resizes-content（Android 键盘缩小布局视口） -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>ApexShell 终端</title>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="terminal.css">
+  <!-- 移动端专属覆盖：安全区 + dvh。桌面 index.html 不引这一行。 -->
+  <link rel="stylesheet" href="terminal-mobile.css">
+</head>
+<body>
+  <main id="terminal" aria-label="SSH 交互终端"></main>
+  <aside id="control-status" role="status" hidden></aside>
+  <script src="scripts/HybridWebView.js"></script>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="terminal.js"></script>
+</body>
+</html>

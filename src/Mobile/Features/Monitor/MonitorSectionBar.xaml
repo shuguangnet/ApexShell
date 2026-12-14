@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ApexShell.Mobile.Features.Monitor.MonitorSectionBar">
+  <Border Padding="4" BackgroundColor="#11161B" Stroke="#1F262E" StrokeThickness="1"
+          StrokeShape="RoundRectangle 8">
+    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+      <Button Grid.Column="0" x:Name="TerminalButton" Text="终端" FontSize="12" Clicked="TerminalClicked"
+              BackgroundColor="Transparent" TextColor="#8FA3B8"/>
+      <Button Grid.Column="1" x:Name="FilesButton" Text="文件" FontSize="12" Clicked="FilesClicked"
+              BackgroundColor="Transparent" TextColor="#8FA3B8"/>
+      <Button Grid.Column="2" x:Name="MonitorButton" Text="监控" FontSize="12" Clicked="MonitorClicked"
+              BackgroundColor="Transparent" TextColor="#8FA3B8"/>
+    </Grid>
+  </Border>
+</ContentView>
